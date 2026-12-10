@@ -1,0 +1,516 @@
+    <!DOCTYPE html>
+    <html lang="fa" dir="rtl">
+    <head>
+      <meta charset="UTF-8">
+      <meta name="viewport" content="width=device-width, initial-scale=1.0">
+      <meta name="description" content="فروشگاه اینترنتی دورجام">
+      <title>فروشگاه دورجام</title>
+      <style>
+        :root {
+          --green: #176b50;
+          --green-dark: #10523d;
+          --cream: #f7f7f2;
+          --ink: #202822;
+          --muted: #68736c;
+          --line: #e4e9e4;
+          --white: #fff;
+          --danger: #b83b3b;
+        }
+        * { box-sizing: border-box; }
+        body {
+          margin: 0;
+          font-family: Tahoma, Arial, sans-serif;
+          background: var(--cream);
+          color: var(--ink);
+          line-height: 1.8;
+        }
+        button, input { font: inherit; }
+        button { cursor: pointer; }
+        .topbar {
+          background: var(--green-dark);
+          color: white;
+          text-align: center;
+          padding: 8px 12px;
+          font-size: 13px;
+        }
+        header {
+          background: var(--white);
+          border-bottom: 1px solid var(--line);
+          position: sticky;
+          top: 0;
+          z-index: 5;
+        }
+        .nav {
+          max-width: 1150px;
+          margin: auto;
+          padding: 14px 20px;
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 16px;
+        }
+        .brand {
+          color: var(--green);
+          font-size: 25px;
+          font-weight: bold;
+          text-decoration: none;
+          white-space: nowrap;
+        }
+        .nav-links { display: flex; gap: 18px; }
+        .nav-links a {
+          color: var(--ink);
+          text-decoration: none;
+          font-size: 14px;
+        }
+        .cart-button, .primary-button {
+          border: 0;
+          background: var(--green);
+          color: white;
+          border-radius: 10px;
+          padding: 10px 16px;
+          font-weight: bold;
+        }
+        .cart-button:hover, .primary-button:hover { background: var(--green-dark); }
+        .hero {
+          max-width: 1150px;
+          margin: 28px auto;
+          padding: 48px 30px;
+          border-radius: 22px;
+          background: linear-gradient(115deg, #e2eee7, #f4f0df);
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: 25px;
+        }
+        .hero h1 { font-size: clamp(26px, 4vw, 42px); margin: 0 0 12px; }
+        .hero p { color: var(--muted); max-width: 550px; margin: 0 0 22px; }
+        .hero-mark {
+          width: 150px;
+          height: 150px;
+          border-radius: 50%;
+          background: #c8dfd1;
+          display: grid;
+          place-items: center;
+          color: var(--green);
+          font-size: 62px;
+          flex-shrink: 0;
+        }
+        main { max-width: 1150px; margin: auto; padding: 0 20px 50px; }
+        .section-head {
+          display: flex;
+          justify-content: space-between;
+          align-items: center;
+          gap: 12px;
+          margin: 30px 0 16px;
+        }
+        .section-head h2 { margin: 0; font-size: 23px; }
+        .tools {
+          display: flex;
+          gap: 10px;
+          flex-wrap: wrap;
+          margin-bottom: 20px;
+        }
+        .tools input, .tools select {
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          background: white;
+          padding: 11px 13px;
+          min-width: 180px;
+          color: var(--ink);
+        }
+        .categories {
+          display: flex;
+          gap: 8px;
+          flex-wrap: wrap;
+          margin-bottom: 20px;
+        }
+        .category {
+          border: 1px solid var(--line);
+          background: white;
+          border-radius: 999px;
+          padding: 7px 14px;
+          color: var(--ink);
+        }
+        .category.active { background: var(--green); color: white; border-color: var(--green); }
+        .products {
+          display: grid;
+          grid-template-columns: repeat(4, minmax(0, 1fr));
+          gap: 17px;
+        }
+        .product {
+          background: white;
+          border: 1px solid var(--line);
+          border-radius: 15px;
+          overflow: hidden;
+          display: flex;
+          flex-direction: column;
+        }
+        .product img {
+          width: 100%;
+          aspect-ratio: 4 / 3;
+          object-fit: cover;
+          background: #e8ece8;
+        }
+        .product-info { padding: 13px; display: flex; flex-direction: column; flex: 1; }
+        .product h3 { margin: 0 0 6px; font-size: 16px; }
+        .product p { color: var(--muted); font-size: 12px; margin: 0 0 12px; flex: 1; }
+        .price-line { display: flex; align-items: baseline; gap: 8px; flex-wrap: wrap; margin-bottom: 12px; }
+        .price { font-weight: bold; color: var(--green-dark); }
+        .old-price { color: #929b94; text-decoration: line-through; font-size: 12px; }
+        .add-button {
+          width: 100%;
+          border: 0;
+          background: #e8f1eb;
+          color: var(--green-dark);
+          border-radius: 9px;
+          padding: 9px;
+          font-weight: bold;
+        }
+        .add-button:hover { background: #d6e8dc; }
+        .empty { text-align: center; color: var(--muted); padding: 35px; grid-column: 1 / -1; }
+        .features {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          gap: 14px;
+          margin: 35px 0;
+        }
+        .feature {
+          background: white;
+          border: 1px solid var(--line);
+          border-radius: 13px;
+          padding: 17px;
+          text-align: center;
+        }
+        .feature strong { display: block; color: var(--green); }
+        footer {
+          background: #17251e;
+          color: #e9f0eb;
+          padding: 28px 20px;
+          text-align: center;
+          font-size: 13px;
+        }
+        footer p { margin: 5px; color: #c4d0c8; }
+        .overlay {
+          position: fixed;
+          inset: 0;
+          background: #0008;
+          z-index: 10;
+          display: none;
+        }
+        .overlay.show { display: block; }
+        .cart-panel {
+          position: fixed;
+          top: 0;
+          left: 0;
+          width: min(420px, 100%);
+          height: 100%;
+          background: white;
+          z-index: 11;
+          padding: 20px;
+          transform: translateX(-105%);
+          transition: transform .25s ease;
+          display: flex;
+          flex-direction: column;
+        }
+        .cart-panel.show { transform: translateX(0); }
+        .cart-head { display: flex; justify-content: space-between; align-items: center; }
+        .cart-head h2 { margin: 0; }
+        .close-button {
+          border: 0;
+          background: #f0f2ef;
+          border-radius: 8px;
+          padding: 6px 11px;
+        }
+        .cart-items { overflow: auto; flex: 1; margin: 15px 0; }
+        .cart-item {
+          border-bottom: 1px solid var(--line);
+          padding: 12px 0;
+          display: flex;
+          justify-content: space-between;
+          gap: 10px;
+        }
+        .cart-item small { color: var(--muted); display: block; }
+        .qty { display: flex; align-items: center; gap: 8px; margin-top: 6px; }
+        .qty button {
+          width: 27px; height: 27px; border: 1px solid var(--line);
+          background: white; border-radius: 7px;
+        }
+        .remove { color: var(--danger); border: 0; background: none; font-size: 12px; }
+        .cart-total {
+          border-top: 1px solid var(--line);
+          padding-top: 15px;
+          display: flex;
+          justify-content: space-between;
+          font-weight: bold;
+        }
+        .checkout { width: 100%; margin-top: 12px; }
+        .note { color: var(--muted); font-size: 11px; margin-top: 10px; }
+        @media (max-width: 850px) {
+          .products { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+        }
+        @media (max-width: 600px) {
+          .nav { flex-wrap: wrap; }
+          .nav-links { order: 3; width: 100%; justify-content: center; }
+          .hero { margin: 16px 12px; padding: 30px 20px; }
+          .hero-mark { width: 90px; height: 90px; font-size: 38px; }
+          main { padding: 0 12px 35px; }
+          .products { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+          .product-info { padding: 10px; }
+          .product h3 { font-size: 14px; }
+          .features { grid-template-columns: 1fr; }
+          .tools input, .tools select { width: 100%; }
+        }
+      </style>
+    </head>
+    <body>
+      <div class="topbar">ارسال سفارش‌ها طبق هماهنگی با فروشگاه</div>
+
+      <header>
+        <nav class="nav">
+          <a class="brand" href="#">دورجام</a>
+          <div class="nav-links">
+            <a href="#home">صفحه اصلی</a>
+            <a href="#products">محصولات</a>
+            <a href="#contact">تماس با ما</a>
+          </div>
+          <button class="cart-button" id="openCart">سبد خرید (<span id="cartCount">0</span>)</button>
+        </nav>
+      </header>
+
+      <section class="hero" id="home">
+        <div>
+          <h1>به فروشگاه دورجام خوش آمدید</h1>
+          <p>محصولات منتخب را با توضیحات و قیمت مشاهده کنید و به سبد خرید خود اضافه کنید.</p>
+          <a href="#products"><button class="primary-button">مشاهده محصولات</button></a>
+        </div>
+        <div class="hero-mark" aria-hidden="true">◆</div>
+      </section>
+
+      <main>
+        <section id="products">
+          <div class="section-head">
+            <h2>محصولات فروشگاه</h2>
+            <span id="resultCount" style="color:#68736c;font-size:13px"></span>
+          </div>
+
+          <div class="tools">
+            <input id="searchInput" type="search" placeholder="جست‌وجوی محصول...">
+            <select id="sortSelect" aria-label="مرتب‌سازی محصولات">
+              <option value="default">مرتب‌سازی پیش‌فرض</option>
+              <option value="low">ارزان‌ترین</option>
+              <option value="high">گران‌ترین</option>
+              <option value="name">نام محصول</option>
+            </select>
+          </div>
+
+          <div class="categories" id="categories">
+            <button class="category active" data-category="همه">همه محصولات</button>
+            <button class="category" data-category="دسته اول">دسته اول</button>
+            <button class="category" data-category="دسته دوم">دسته دوم</button>
+            <button class="category" data-category="دسته سوم">دسته سوم</button>
+          </div>
+
+          <div class="products" id="productList"></div>
+        </section>
+
+        <section class="features">
+          <div class="feature">🚚<strong>ارسال سفارش</strong><span>هماهنگی پیش از ارسال</span></div>
+          <div class="feature">☎️<strong>پشتیبانی</strong><span>پاسخ‌گویی به پرسش‌ها</span></div>
+          <div class="feature">✓<strong>خرید آسان</strong><span>مشاهده و انتخاب محصولات</span></div>
+        </section>
+      </main>
+
+      <footer id="contact">
+        <strong>فروشگاه دورجام</strong>
+        <p>برای ثبت سفارش و دریافت اطلاعات بیشتر با فروشگاه تماس بگیرید.</p>
+        <p>شماره تماس: 09xxxxxxxxx</p>
+        <p>© تمامی حقوق این وب‌سایت محفوظ است.</p>
+      </footer>
+
+      <div class="overlay" id="overlay"></div>
+      <aside class="cart-panel" id="cartPanel" aria-label="سبد خرید">
+        <div class="cart-head">
+          <h2>سبد خرید</h2>
+          <button class="close-button" id="closeCart">بستن ✕</button>
+        </div>
+        <div class="cart-items" id="cartItems"></div>
+        <div class="cart-total">
+          <span>مبلغ کل:</span>
+          <span id="cartTotal">۰ تومان</span>
+        </div>
+        <button class="primary-button checkout" id="checkoutButton">ثبت سفارش از طریق واتساپ</button>
+        <p class="note">این قالب پرداخت آنلاین ندارد. برای سفارش، اطلاعات سبد خرید در واتساپ آماده ارسال می‌شود. شماره واتساپ را در کد جایگزین کنید.</p>
+      </aside>
+
+      <script>
+        // محصولات نمونه را با محصولات واقعی، قیمت و نشانی تصویر خودتان جایگزین کنید.
+        const products = [
+          { id: 1, name: "محصول نمونه اول", category: "دسته اول", price: 450000, oldPrice: 520000, description: "توضیح کوتاه درباره محصول اول.", image: "https://placehold.co/600x450/e8eee9/176b50?text=Product+1" },
+          { id: 2, name: "محصول نمونه دوم", category: "دسته دوم", price: 690000, oldPrice: null, description: "توضیح کوتاه درباره محصول دوم.", image: "https://placehold.co/600x450/e8eee9/176b50?text=Product+2" },
+          { id: 3, name: "محصول نمونه سوم", category: "دسته سوم", price: 320000, oldPrice: 390000, description: "توضیح کوتاه درباره محصول سوم.", image: "https://placehold.co/600x450/e8eee9/176b50?text=Product+3" },
+          { id: 4, name: "محصول نمونه چهارم", category: "دسته اول", price: 850000, oldPrice: null, description: "توضیح کوتاه درباره محصول چهارم.", image: "https://placehold.co/600x450/e8eee9/176b50?text=Product+4" },
+          { id: 5, name: "محصول نمونه پنجم", category: "دسته دوم", price: 275000, oldPrice: null, description: "توضیح کوتاه درباره محصول پنجم.", image: "https://placehold.co/600x450/e8eee9/176b50?text=Product+5" },
+          { id: 6, name: "محصول نمونه ششم", category: "دسته سوم", price: 560000, oldPrice: 620000, description: "توضیح کوتاه درباره محصول ششم.", image: "https://placehold.co/600x450/e8eee9/176b50?text=Product+6" }
+        ];
+
+        // شماره واتساپ را با کد کشور و بدون علامت + وارد کنید؛ مثال ایران: 98912xxxxxxx
+        const whatsappNumber = "98912XXXXXXX";
+
+        let selectedCategory = "همه";
+        let cart = JSON.parse(localStorage.getItem("dorjam-cart") || "[]");
+
+        const toman = value => new Intl.NumberFormat("fa-IR").format(value) + " تومان";
+
+        function renderProducts() {
+          const query = document.getElementById("searchInput").value.trim().toLowerCase();
+          const sort = document.getElementById("sortSelect").value;
+          let filtered = products.filter(p =>
+            (selectedCategory === "همه" || p.category === selectedCategory) &&
+            (p.name.toLowerCase().includes(query) || p.description.toLowerCase().includes(query))
+          );
+
+          if (sort === "low") filtered.sort((a, b) => a.price - b.price);
+          if (sort === "high") filtered.sort((a, b) => b.price - a.price);
+          if (sort === "name") filtered.sort((a, b) => a.name.localeCompare(b.name, "fa"));
+
+          document.getElementById("resultCount").textContent =
+            new Intl.NumberFormat("fa-IR").format(filtered.length) + " محصول";
+
+          const list = document.getElementById("productList");
+          if (!filtered.length) {
+            list.innerHTML = '<div class="empty">محصولی با این مشخصات پیدا نشد.</div>';
+            return;
+          }
+
+          list.innerHTML = filtered.map(p => `
+            <article class="product">
+              <img src="${p.image}" alt="${p.name}" loading="lazy">
+              <div class="product-info">
+                <h3>${p.name}</h3>
+                <p>${p.description}</p>
+                <div class="price-line">
+                  <span class="price">${toman(p.price)}</span>
+                  ${p.oldPrice ? `<span class="old-price">${toman(p.oldPrice)}</span>` : ""}
+                </div>
+                <button class="add-button" onclick="addToCart(${p.id})">افزودن به سبد خرید</button>
+              </div>
+            </article>
+          `).join("");
+        }
+
+        function saveCart() {
+          localStorage.setItem("dorjam-cart", JSON.stringify(cart));
+          renderCart();
+        }
+
+        function addToCart(id) {
+          const found = cart.find(item => item.id === id);
+          if (found) found.qty++;
+          else cart.push({ id, qty: 1 });
+          saveCart();
+          openCart();
+        }
+
+        function changeQty(id, amount) {
+          const item = cart.find(item => item.id === id);
+          if (!item) return;
+          item.qty += amount;
+          if (item.qty <= 0) cart = cart.filter(item => item.id !== id);
+          saveCart();
+        }
+
+        function removeItem(id) {
+          cart = cart.filter(item => item.id !== id);
+          saveCart();
+        }
+
+        function renderCart() {
+          const count = cart.reduce((sum, item) => sum + item.qty, 0);
+          const total = cart.reduce((sum, item) => {
+            const product = products.find(p => p.id === item.id);
+            return sum + (product ? product.price * item.qty : 0);
+          }, 0);
+
+          document.getElementById("cartCount").textContent = new Intl.NumberFormat("fa-IR").format(count);
+          document.getElementById("cartTotal").textContent = toman(total);
+
+          const container = document.getElementById("cartItems");
+          if (!cart.length) {
+            container.innerHTML = '<p class="empty">سبد خرید شما خالی است.</p>';
+            return;
+          }
+
+          container.innerHTML = cart.map(item => {
+            const p = products.find(product => product.id === item.id);
+            if (!p) return "";
+            return `
+              <div class="cart-item">
+                <div>
+                  <strong>${p.name}</strong>
+                  <small>${toman(p.price)} × ${new Intl.NumberFormat("fa-IR").format(item.qty)}</small>
+                  <div class="qty">
+                    <button onclick="changeQty(${p.id}, 1)">+</button>
+                    <span>${new Intl.NumberFormat("fa-IR").format(item.qty)}</span>
+                    <button onclick="changeQty(${p.id}, -1)">−</button>
+                    <button class="remove" onclick="removeItem(${p.id})">حذف</button>
+                  </div>
+                </div>
+                <strong>${toman(p.price * item.qty)}</strong>
+              </div>
+            `;
+          }).join("");
+        }
+
+        function openCart() {
+          document.getElementById("cartPanel").classList.add("show");
+          document.getElementById("overlay").classList.add("show");
+        }
+
+        function closeCart() {
+          document.getElementById("cartPanel").classList.remove("show");
+          document.getElementById("overlay").classList.remove("show");
+        }
+
+        function checkout() {
+          if (!cart.length) {
+            alert("سبد خرید خالی است.");
+            return;
+          }
+          if (whatsappNumber.includes("X")) {
+            alert("ابتدا شماره واتساپ فروشگاه را در کد سایت وارد کنید.");
+            return;
+          }
+          const lines = cart.map(item => {
+            const p = products.find(product => product.id === item.id);
+            return `${p.name} - تعداد: ${item.qty} - مبلغ: ${toman(p.price * item.qty)}`;
+          });
+          const total = cart.reduce((sum, item) => {
+            const p = products.find(product => product.id === item.id);
+            return sum + p.price * item.qty;
+          }, 0);
+          const message = "سلام، برای سفارش این محصولات پیام می‌دهم:\n" +
+            lines.join("\n") + "\nمبلغ کل: " + toman(total);
+          window.open("https://wa.me/" + whatsappNumber + "?text=" + encodeURIComponent(message), "_blank");
+        }
+
+        document.getElementById("searchInput").addEventListener("input", renderProducts);
+        document.getElementById("sortSelect").addEventListener("change", renderProducts);
+        document.getElementById("categories").addEventListener("click", event => {
+          const button = event.target.closest("button[data-category]");
+          if (!button) return;
+          selectedCategory = button.dataset.category;
+          document.querySelectorAll(".category").forEach(el => el.classList.remove("active"));
+          button.classList.add("active");
+          renderProducts();
+        });
+
+        document.getElementById("openCart").addEventListener("click", openCart);
+        document.getElementById("closeCart").addEventListener("click", closeCart);
+        document.getElementById("overlay").addEventListener("click", closeCart);
+        document.getElementById("checkoutButton").addEventListener("click", checkout);
+
+        renderProducts();
+        renderCart();
+      </script>
+    </body>
+    </html>
